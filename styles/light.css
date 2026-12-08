@@ -1,16 +1,28 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
+/* Класс theme-light включает «День» при любых настройках системы. */
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+    color-scheme: light;
+    --page-background-color: #fff1f7;
+    --page-background-image: url('../images/cover-image-light.png');
+    --text-color: #353430;
+    --heading-color: var(--text-color);
+    --title-color: #ffc2e6;
+    --accent-color: #ff8dcb;
+    --highlight-text-color: var(--text-color);
+    /* REC целиком скрыт в светлой теме. */
+    --indicator-display: none;
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+/* Без принудительного режима светлая схема следует настройке системы. */
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+        --page-background-color: #fff1f7;
+        --page-background-image: url('../images/cover-image-light.png');
+        --text-color: #353430;
+        --heading-color: var(--text-color);
+        --title-color: #ffc2e6;
+        --accent-color: #ff8dcb;
+        --highlight-text-color: var(--text-color);
+        --indicator-display: none;
+    }
 }

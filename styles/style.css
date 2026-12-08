@@ -1,5 +1,309 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
+/* Фон закреплён относительно окна и виден при прокрутке всей страницы. */
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+    color: var(--text-color);
+    font-family: var(--font-family, monospace);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    text-rendering: geometricPrecision;
+    background-color: var(--page-background-color);
+    background-image: var(--page-background-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* У шапки и подвала одинаковая высота и отступы для уголков. */
+.decorated-zone {
+    position: relative;
+    block-size: 100vh;
+    min-block-size: var(--screen-min-height);
+    padding: var(--page-padding);
+}
+
+/* Уголки нарисованы границами псевдоэлементов. */
+.decorated-zone::before,
+.decorated-zone::after {
+    position: absolute;
+    inline-size: 25px;
+    block-size: 25px;
+    color: var(--heading-color);
+    pointer-events: none;
+    content: '';
+}
+
+/* Верхний уголок закреплён справа, нижний слева. */
+.decorated-zone::before {
+    inset-block-start: var(--page-padding);
+    inset-inline-end: var(--page-padding);
+    border-block-start: 1px solid;
+    border-inline-end: 1px solid;
+}
+
+.decorated-zone::after {
+    inset-block-end: var(--page-padding);
+    inset-inline-start: var(--page-padding);
+    border-block-end: 1px solid;
+    border-inline-start: 1px solid;
+}
+
+/* Средняя строка подстраивается под заголовок, крайние делят остаток поровну. */
+.header {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+}
+
+/* REC расположен рядом с верхним уголком и зависит от темы. */
+.header__indicator {
+    position: absolute;
+    inset-block-start: var(--page-padding);
+    inset-inline-end: calc(var(--page-padding) + 9px);
+    display: var(--indicator-display);
+    align-items: center;
+    gap: 10px;
+    color: var(--heading-color);
+    line-height: 25px;
+    pointer-events: none;
+}
+
+/* Точка получает цвет от надписи, а тень создаёт свечение. */
+.header__indicator::after {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background-color: currentColor;
+    box-shadow: 0 0 4px 2px currentColor;
+    content: '';
+}
+
+/* На телефоне и планшете меню стоит справа в верхней строке. */
+.header__theme-menu {
+    place-self: center end;
+    color: var(--heading-color);
+}
+
+/* Вертикальный список кнопок используется до настольного брейкпоинта. */
+.header__theme-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Прозрачная рамка резервирует место для интерактивных состояний. */
+.header__theme-menu-button {
+    min-inline-size: 70px;
+    min-block-size: 26px;
+    border: 1px solid transparent;
+    padding: 0 12px;
+    line-height: 1;
+    text-transform: lowercase;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+/* При наведении рамка полупрозрачная. */
+.header__theme-menu-button:hover {
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* Клавиатурный фокус подчёркивает кнопку. */
+.header__theme-menu-button:focus-visible {
+    border-block-end-color: currentColor;
+    outline: none;
+}
+
+/* Выбранный режим отмечен рамкой и блокирует повторное нажатие. */
+.header__theme-menu-button_active {
+    border-color: currentColor;
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* У крупного заголовка шапки и подвала общий размер и интерлиньяж. */
+.page-title {
+    color: var(--title-color);
+    font-size: var(--title-size);
+    font-weight: 700;
+    line-height: 0.825;
+}
+
+/* Тень в шапке смещена сильнее, чем в подвале. */
+.header__title {
+    text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+/* Вступление центрируется по высоте в нижней строке шапки. */
+.header__intro {
+    align-self: center;
+    font-weight: 700;
+}
+
+/* Блочные фразы сохраняют смысловой перенос при любой ширине. */
+.header__intro span {
+    display: block;
+}
+
+/* Одна цветная плашка используется во вступлении и заголовках карточек. */
+.title-decor {
+    color: var(--highlight-text-color);
+    background-color: var(--accent-color);
+}
+
+/* Вертикальный ритм страницы задают общие отступы между секциями. */
+.content {
+    display: grid;
+    gap: var(--section-gap);
+    margin-block: var(--content-margin);
+    padding-inline: var(--page-padding);
+}
+
+/* На телефоне секции и карточки располагаются друг под другом. */
+.topic,
+.topic__cards {
+    display: grid;
+    gap: var(--grid-gap);
+    align-content: start;
+    min-inline-size: 0;
+}
+
+/* Заголовки секций и карточек используют размер основного текста. */
+.topic__title,
+.card__title {
+    font-size: inherit;
+    font-weight: 700;
+}
+
+/* Заголовок секции использует цвет, заданный активной темой. */
+.topic__title {
+    color: var(--heading-color);
+}
+
+/* Gap сохраняет одинаковое расстояние между заголовком и абзацами. */
+.card {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    overflow-wrap: anywhere;
+}
+
+/* Подзаголовки советов в макете набраны обычным начертанием. */
+.card__title_regular {
+    font-weight: 400;
+}
+
+/* Цветная тень выделяет ссылку в тексте. */
+.text-link {
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* При наведении ссылка получает нижнюю границу. */
+.text-link:hover {
+    border-block-end: 1px solid currentColor;
+}
+
+/* Outline выделяет ссылку при фокусе и сохраняет положение текста. */
+.text-link:focus-visible {
+    outline: 1px solid currentColor;
+}
+
+/* На телефоне у галереи уменьшенный зазор между изображениями. */
+.gallery {
+    gap: 10px;
+}
+
+/* Исходные пропорции сохраняются в мобильной галерее. */
+.gallery__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Сетка подвала центрирует надпись по обеим осям. */
+.footer {
+    display: grid;
+    place-items: center;
+}
+
+/* Для надписи в подвале макет задаёт смещение тени на два пикселя. */
+.footer__title {
+    text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* Планшетная сетка включается при ширине от 768 пикселей. */
+@media (width >= 768px) {
+    /* Компенсация отступа выравнивает крупный заголовок по краю страницы. */
+    .header__title {
+        margin-inline-start: calc(-1 * var(--page-padding));
+    }
+
+    /* Вступление занимает правую половину рабочей области шапки. */
+    .header__intro {
+        justify-self: end;
+        inline-size: 50%;
+    }
+
+    /* На планшете под заголовок секции выделяется треть доступного места. */
+    .topic_with_aside {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    /* На трёх колонках строится сетка галереи и секции о причинах. */
+    .topic_distractions,
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Карточки располагаются правее заголовка до края секции. */
+    .topic_with_aside .topic__cards {
+        grid-column: 2 / -1;
+    }
+
+    /* Панорамные изображения занимают две колонки. */
+    .gallery__image_sunset,
+    .gallery__image_street {
+        grid-column: span 2;
+    }
+
+    /* Плашка галереи и группа причин растягиваются на всю ширину. */
+    .topic_distractions .topic__cards,
+    .gallery .card__title {
+        grid-column: 1 / -1;
+    }
+
+    .gallery {
+        gap: var(--grid-gap);
+    }
+
+    /* Заполнение ячейки может обрезать края, но сохраняет пропорции картинки. */
+    .gallery__image {
+        block-size: 100%;
+    }
+
+    /* Высокие ячейки занимают по два ряда галереи. */
+    .gallery__image_ice-cream,
+    .gallery__image_tape {
+        grid-row: span 2;
+    }
+}
+
+/* На настольном экране меняются положение меню и раскладка секций. */
+@media (width >= 1024px) {
+    /* Меню встаёт сверху по центру. */
+    .header__theme-menu {
+        place-self: start center;
+    }
+
+    /* Кнопки переключателя выстраиваются в одну строку. */
+    .header__theme-menu-list {
+        flex-direction: row;
+    }
+
+    /* Одинаковые колонки выравнивают карточки по общей сетке. */
+    .topic_with_aside,
+    .topic_distractions .topic__cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }

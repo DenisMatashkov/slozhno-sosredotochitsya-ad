@@ -1,4 +1,38 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+/* Общие размеры и базовые значения для тёмной темы. */
+:root {
+    color-scheme: dark;
+    --font-family: 'IBM Plex mono', monospace;
+    --font-size: 18px;
+    --line-height: 1.3;
+    --page-padding: 10px;
+    --grid-gap: 20px;
+    --section-gap: 50px;
+    --content-margin: 40px;
+    --screen-min-height: 668px;
+    /* На узких экранах надпись помещается между боковыми отступами. */
+    --title-size: min(
+            clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem),
+            calc((100vi - 2 * var(--page-padding)) / 3)
+    );
+
+    /* Темы переопределяют палитру и картинку фона через эти переменные. */
+    --page-background-color: #000028;
+    --page-background-image: url('../images/cover-image-dark.png');
+    --text-color: #f1b2ce;
+    --heading-color: var(--accent-color);
+    --title-color: #db00ff;
+    --accent-color: #ff0070;
+    --highlight-text-color: var(--page-background-color);
+    /* Светлая тема переопределяет значение и скрывает REC. */
+    --indicator-display: flex;
+}
+
+/* Планшет и настольный экран используют общую формулу размера заголовка. */
+@media (width >= 768px) {
+    :root {
+        --page-padding: 20px;
+        --section-gap: 80px;
+        --content-margin: 60px;
+        --title-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    }
+}

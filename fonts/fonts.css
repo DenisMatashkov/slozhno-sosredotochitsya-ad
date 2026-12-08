@@ -1,3 +1,4 @@
+/* Локальный IBM Plex Mono Regular для основного текста. */
 @font-face {
   font-family: 'IBM Plex mono';
   src: url(./IBMPlexMono-Regular.woff) format('woff');
@@ -5,6 +6,7 @@
   font-display: swap;
 }
 
+/* Отдельный файл Bold для заголовков и выделенного текста. */
 @font-face {
   font-family: 'IBM Plex mono';
   src: url(./IBMPlexMono-Bold.woff) format('woff');
